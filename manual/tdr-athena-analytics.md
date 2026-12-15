@@ -22,6 +22,8 @@ Currently, the data for the Athena table needs to be populated manually by a dev
 
 The script is located at: `manual/scripts/populate_athena_metadata.py`
 
+Permission to use internal KMS key must be provided https://github.com/nationalarchives/tdr-terraform-environments/actions/workflows/add_admin.yml
+
 ### Running the Script
 
 1.  **Prepare the environment:**
@@ -47,7 +49,7 @@ Once the table is populated, authorized users can run SQL queries in Athena to a
 ```sql
 WITH MultiVersionConsignments AS (
     SELECT consignmentId
-    FROM metadata_validgation_reports
+    FROM metadata_validation_reports
     GROUP BY consignmentId
     HAVING COUNT(DISTINCT s3VersionId) > 1
 )
