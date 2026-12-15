@@ -22,13 +22,11 @@ Currently, the data for the Athena table needs to be populated manually by a dev
 
 The script is located at: `manual/scripts/populate_athena_metadata.py`
 
-Permission to use internal KMS key must be provided https://github.com/nationalarchives/tdr-terraform-environments/actions/workflows/add_admin.yml
-
 ### Running the Script
 
 1.  **Prepare the environment:**
     Ensure you have the `manual/scripts/populate_athena_metadata.py` file.
-    You will require temporary [kms permissons](https://national-archives.atlassian.net/wiki/spaces/DA/pages/183926848/WIP+TDR+Operational+Support+Developer+Guide) to access s3 buckets in prod  
+    You will require temporary [kms permissons]([TDRD-2130](https://github.com/nationalarchives/tdr-terraform-environments/actions/workflows/add_admin.yml)) to access s3 buckets in prod  
 
 3.  **Update and Run the Script:**
     *   Review the script to ensure it points to the correct S3 locations if strictly hardcoded (default is `tdr-draft-metadata-intg` -> `athena-tdr-metadata-checks-intg`).
