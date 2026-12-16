@@ -25,8 +25,8 @@ The script is located at: `manual/scripts/populate_athena_metadata.py`
 ### Running the Script
 
 1.  **Prepare the environment:**
-    Ensure you have the `manual/scripts/populate_athena_metadata.py` file.
-    You will require temporary [kms permissons](https://national-archives.atlassian.net/wiki/spaces/DA/pages/183926848/WIP+TDR+Operational+Support+Developer+Guide) to access s3 buckets in prod  
+    *   Ensure you have the `manual/scripts/populate_athena_metadata.py` file.
+    *   You will require temporary [kms permissons](https://github.com/nationalarchives/tdr-terraform-environments/actions/workflows/add_admin.yml) to access s3 buckets in prod  
 
 3.  **Update and Run the Script:**
     *   Review the script to ensure it points to the correct S3 locations if strictly hardcoded (default is `tdr-draft-metadata-intg` -> `athena-tdr-metadata-checks-intg`).
@@ -47,7 +47,7 @@ Once the table is populated, authorized users can run SQL queries in Athena to a
 ```sql
 WITH MultiVersionConsignments AS (
     SELECT consignmentId
-    FROM metadata_validgation_reports
+    FROM metadata_validation_reports
     GROUP BY consignmentId
     HAVING COUNT(DISTINCT s3VersionId) > 1
 )
