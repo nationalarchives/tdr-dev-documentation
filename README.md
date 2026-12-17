@@ -39,7 +39,7 @@ The current repositories relating to TDR, and their purpose are:
 ### File check tasks
 
 - [tdr-api-update](https://github.com/nationalarchives/tdr-api-update/) - Task for sending the results of file checks to the API
-- [tdr-backend-checks-utils](https://github.com/nationalarchives/tdr-backend-checks-utils) - Reads/Writes step function states to S3 to track file checks during processing
+- [tdr-backend-checks-utils](https://github.com/nationalarchives/tdr-common-utils/tree/main/backendchecksutils) - Reads/Writes step function states to S3 to track file checks during processing
 - [tdr-backend-checks-results](https://github.com/nationalarchives/tdr-backend-checks-results) - Aggregates the results of each file check and writes to S3 in a format readable by other file checks
 - [tdr-file-checks](https://github.com/nationalarchives/tdr-file-checks/) - Task for: checking malware scan results; calculating the server-side checksum of uploaded files; determining the format of uploaded files
 - [tdr-file-upload-data](https://github.com/nationalarchives/tdr-file-upload-data/) - Task for retrieving file data to be used by the rest of the file checks
